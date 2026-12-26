@@ -1,0 +1,17 @@
+[
+  {
+    "_id": {
+      "$oid": "694df0c091b2c3d4e5f60c31"
+    },
+    "memberId": 1024,
+    "date": {
+      "$date": "2026-12-26T00:00:00Z"
+    },
+    "steps": 6120,
+    "activeMinutes": 53,
+    "calories": 318,
+    "lastSyncAt": {
+      "$date": "2026-12-26T14:30:00Z"
+    }
+  }
+]

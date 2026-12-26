@@ -1,0 +1,25 @@
+# Fitness Club | MongoDB
+
+Advanced Databases (NoSQL) · Topic 9 · Team midterm project
+
+This first contribution covers daily activity, member check-in and 30-day history. The check-in test uses a synthetic member until the team integrates the members collection.
+
+## Run the activity tests
+
+Use MongoDB Community Server 8.0 and mongosh 2.14.3. Start a local MongoDB instance and run this command from the repository root.
+
+```sh
+mongosh "mongodb://127.0.0.1:27017/participant3_test" --quiet --file tests/check.js
+```
+
+The script requires an empty participant3_test database and leaves its fixtures there. It checks the daily upsert, totals, membership projection, date boundaries, duplicate records and invalid values. Expected rejection codes are 11000 and 121. For another run, choose a fresh test database name in both the command and the guard in tests/check.js.
+
+## Project files
+
+- [Daily activity schema and unique index](schema/daily_activity.js)
+- [Extended JSON sample](data/samples/daily_activity.json)
+- [Workload queries](queries/midterm) for operations 1–3
+- [Report section](docs/midterm/Activity.pdf) and [editable draft](docs/midterm/Activity.docx)
+- [Integration notes in Russian](docs/midterm/participant3-ru.md)
+
+The sample references member 1024 as an Int32. Check the member ID and plan fields against the team model before integration.
