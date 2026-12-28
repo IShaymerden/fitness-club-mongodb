@@ -16,10 +16,12 @@ The script requires an empty participant3_test database and leaves its fixtures 
 
 ## Project files
 
-- [Daily activity schema and unique index](schema/daily_activity.js)
-- [Extended JSON sample](data/samples/daily_activity.json)
+- Diagrams: [ERD](docs/a3/erd.png) and [CRD](docs/a3/crd.png)
+- [Sample documents](data/samples) for all five collections
+- Schemas: [members](schema/members.js), [plans](schema/plans.js), [daily activity](schema/daily_activity.js)
 - [Workload queries](queries/midterm) for operations 1–3
-- [Report section](docs/midterm/Activity.pdf) and [editable draft](docs/midterm/Activity.docx)
-- [Integration notes in Russian](docs/midterm/participant3-ru.md)
+- Report parts: [Part 1](docs/midterm/Workload.docx), [Part 2](docs/a3/A3_Part2_Diagrams_Workouts_Trainers.docx), [Part 3](docs/midterm/Activity.pdf)
 
-The sample references member 1024 as an Int32. Check the member ID and plan fields against the team model before integration.
+## Team
+
+Ramazan Sagyngali, Askhat Bekeshev, Iskander Shaimerdinov. Group SE-2524.
