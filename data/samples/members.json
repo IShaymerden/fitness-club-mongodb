@@ -1,0 +1,33 @@
+[
+  {
+    "_id": 1024,
+    "name": "Aigerim Omarova",
+    "email": "aigerim.omarova@example.com",
+    "joinedAt": {
+      "$date": "2026-09-14T00:00:00Z"
+    },
+    "status": "active",
+    "plan": {
+      "_id": 2,
+      "name": "Standard",
+      "startDate": {
+        "$date": "2026-12-10T00:00:00Z"
+      },
+      "endDate": {
+        "$date": "2027-01-09T00:00:00Z"
+      }
+    },
+    "trainers": [
+      {
+        "_id": 7,
+        "name": "Daniyar Seitov"
+      }
+    ],
+    "stats": {
+      "totalWorkouts": 42,
+      "lastWorkoutAt": {
+        "$date": "2026-12-24T18:30:00Z"
+      }
+    }
+  }
+]

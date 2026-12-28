@@ -1,0 +1,15 @@
+[
+  {
+    "_id": 2,
+    "name": "Standard",
+    "priceKzt": {
+      "$numberDecimal": "25000.00"
+    },
+    "durationDays": 30,
+    "features": [
+      "gym",
+      "group classes",
+      "sauna"
+    ]
+  }
+]
