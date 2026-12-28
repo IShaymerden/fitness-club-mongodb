@@ -129,39 +129,49 @@
 
         <!-- Relationships -->
         <!-- 1. Plan - Member (1 : N) -->
-        <mxCell id="rel_plan_member" value="&lt;b&gt;1 : N&lt;/b&gt;&lt;br&gt;~400 members per plan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_plan" target="ent_member">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="rel_plan_member" value="&lt;b&gt;1 : N&lt;/b&gt;&lt;br&gt;~400 members per plan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.8;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;verticalAlign=bottom;labelPosition=center;verticalLabelPosition=top;" edge="1" parent="1" source="ent_plan" target="ent_member">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
 
         <!-- 2. Member - DailyActivity (1 : N) -->
-        <mxCell id="rel_member_activity" value="&lt;b&gt;1 : N&lt;/b&gt;&lt;br&gt;365 per year" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.43;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_member" target="ent_activity">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="rel_member_activity" value="&lt;b&gt;1 : N&lt;/b&gt;&lt;br&gt;365 per year" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.8;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;verticalAlign=bottom;labelPosition=center;verticalLabelPosition=top;" edge="1" parent="1" source="ent_member" target="ent_activity">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
 
         <!-- 3. Member - Trainer (M : N) -->
-        <mxCell id="rel_member_trainer" value="&lt;b&gt;M : N&lt;/b&gt;&lt;br&gt;up to 3 trainers per member,&lt;br&gt;~40 members per trainer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.5;startArrow=ERmany;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_member" target="ent_trainer">
+        <mxCell id="rel_member_trainer" value="&lt;b&gt;M : N&lt;/b&gt;&lt;br&gt;up to 3 trainers per member,&lt;br&gt;~40 members per trainer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.8;startArrow=ERmany;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;verticalAlign=top;labelPosition=center;verticalLabelPosition=bottom;" edge="1" parent="1" source="ent_member" target="ent_trainer">
           <mxGeometry x="-0.05" relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="554" y="310" />
               <mxPoint x="160" y="310" />
             </Array>
-            <mxPoint as="offset" />
+            <mxPoint y="12" as="offset" />
           </mxGeometry>
         </mxCell>
 
         <!-- 4. Member - Workout (1 : N) -->
-        <mxCell id="rel_member_workout" value="&lt;b&gt;1 : N&lt;/b&gt;&lt;br&gt;~156 per year" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_member" target="ent_workout">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="rel_member_workout" value="&lt;b&gt;1 : N&lt;/b&gt;&lt;br&gt;~156 per year" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.8;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;align=left;labelPosition=right;verticalLabelPosition=middle;" edge="1" parent="1" source="ent_member" target="ent_workout">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="12" as="offset" />
+          </mxGeometry>
         </mxCell>
 
         <!-- 5. Trainer - Workout (1 : N) -->
-        <mxCell id="rel_trainer_workout" value="&lt;b&gt;1 : N&lt;/b&gt;&lt;br&gt;~3,700 per year" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.5;startArrow=ERzeroToOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.45;exitDx=0;exitDy=0;entryX=0;entryY=0.54;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_trainer" target="ent_workout">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="rel_trainer_workout" value="&lt;b&gt;1 : N (optional trainer)&lt;/b&gt;&lt;br&gt;~3,700 per year" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.8;startArrow=ERzeroToOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;verticalAlign=bottom;labelPosition=center;verticalLabelPosition=top;" edge="1" parent="1" source="ent_trainer" target="ent_workout">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
 
         <!-- 6. Workout - Exercise (1 : N) -->
-        <mxCell id="rel_workout_exercise" value="&lt;b&gt;1 : N&lt;/b&gt;&lt;br&gt;4–10 per workout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#333333;strokeWidth=1.5;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ent_workout" target="ent_exercise">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="rel_workout_exercise" value="&lt;b&gt;1 : N&lt;/b&gt;&lt;br&gt;4–10 per workout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2C3E50;strokeWidth=1.8;startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=12;verticalAlign=bottom;labelPosition=center;verticalLabelPosition=top;" edge="1" parent="1" source="ent_workout" target="ent_exercise">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
         </mxCell>
 
         <!-- Footer note -->
