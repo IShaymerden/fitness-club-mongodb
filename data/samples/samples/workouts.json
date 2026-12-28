@@ -1,0 +1,43 @@
+{
+  "_id": {
+    "$oid": "676af4c2a1b2c3d4e5f60914"
+  },
+  "memberId": 1024,
+  "trainerId": 7,
+  "startedAt": {
+    "$date": "2026-12-24T18:30:00Z"
+  },
+  "durationMin": 60,
+  "type": "strength",
+  "exercises": [
+    {
+      "name": "Barbell Back Squat",
+      "sets": 4,
+      "reps": 8,
+      "weightKg": 45.0
+    },
+    {
+      "name": "Romanian Deadlift",
+      "sets": 3,
+      "reps": 10,
+      "weightKg": 35.0
+    },
+    {
+      "name": "Dumbbell Shoulder Press",
+      "sets": 3,
+      "reps": 12,
+      "weightKg": 10.0
+    },
+    {
+      "name": "Lat Pulldown",
+      "sets": 3,
+      "reps": 10,
+      "weightKg": 30.0
+    },
+    {
+      "name": "Plank",
+      "sets": 3,
+      "reps": 1
+    }
+  ]
+}
