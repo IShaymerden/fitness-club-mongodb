@@ -13,7 +13,7 @@
   const id = integer(1), oid = { bsonType: "objectId" }, date = { bsonType: "date" };
   const name = { bsonType: "string", minLength: 2, maxLength: 100 };
   const type = oneOf("strength", "cardio", "yoga", "crossfit");
-  const planName = oneOf("Basic", "Standard", "Premium", "Student", "Family");
+  const planName = { bsonType: "string", minLength: 3, maxLength: 50 };
 
   function create(collection, schema, extra) {
     const rule = { $jsonSchema: schema };
