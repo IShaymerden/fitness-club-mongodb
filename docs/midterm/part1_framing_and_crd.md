@@ -1,8 +1,9 @@
 # Midterm Report — Part 1: Project Framing, UML Diagrams & Final CRD
 
 **Course:** Advanced Databases (NoSQL) — RBDNoSQL 2217  
+**Team:** Askhat Bekeshev, Iskander Shaimerdinov, Ramazan Sagyngali (Group SE-2524)  
 **Topic 9:** Fitness Club and Tracker  
-**Part 1 Author:** Askhat (Stage 1: Project Framing, UML, Final CRD, Presentation)
+**Part 1 Author:** Askhat Bekeshev (Stage 1: Project Framing, UML, Final CRD, Presentation)
 
 ---
 
@@ -28,13 +29,13 @@ The choice of MongoDB is driven directly by the club's access patterns rather th
 To validate which data must be read together on real user screens, we analyzed two widely used fitness platforms:
 
 - **Strava (Workout & Activity Tracking):** On its workout feed and session detail screen, Strava renders session metadata (date, duration, workout type) together with all nested interval/exercise splits in one immediate view, while keeping daily/monthly activity trend charts on a separate progress screen. This confirms our decision to **embed `exercises[]` inside `workouts`** (always read together in Operation 5) while **referencing `daily_activity` in its own collection** (read independently over 30-day ranges in Operation 3 without bloating the `members` document).
-- **Mindbody (Gym Membership & Front-Desk Check-In):** When a member scans in at reception, Mindbody's check-in screen immediately displays the member's name, membership status (`active`/`frozen`), current plan title, expiration date, and cumulative visit count on a single screen. Displaying all of these in under 100 ms implies denormalizing the active plan summary and visit counter onto the member profile. Our model applies the same principle explicitly via **Extended Reference** (`members.plan`) and the **Computed pattern** (`members.stats`), accepting rare multi-document updates when a plan is renamed (`plans` → `members.plan.name`) in exchange for single-query check-ins.
+- **Mindbody (Gym & Studio Management):** Mindbody's client management interface brings together a member's profile, active memberships/passes, and attendance history in one dashboard for staff. This shows that membership status and visit activity are routinely viewed alongside the member profile. Our model supports this access pattern explicitly via **Extended Reference** (`members.plan`) and the **Computed pattern** (`members.stats`) to meet our club's own under-100 ms entrance check requirement, accepting rare multi-document updates when a plan is renamed (`plans` → `members.plan.name`).
 
 **What our system does better:** Rather than splitting club administration (Mindbody) and personal workout/tracker telemetry (Strava) into disconnected databases, our 5-collection MongoDB model unifies both workloads in one schema while enforcing strict document bounds (`maxItems: 3` trainers, `maxItems: 30` exercises, UTC day-truncated `daily_activity`) through `$jsonSchema` validation.
 
 ### 1.4 UML Diagrams
 
-- **Use Case Diagram (`docs/midterm/use_case.png`):** Maps the four system actors (*Fitness Tracker*, *Club Member*, *Front Desk / Reception*, *Trainer*) directly to all 9 workload operations (`Op 1` – `Op 9`) defined in Assignment 3 Step 1.
+- **Use Case Diagram (`docs/midterm/use_case.png`):** Maps the five system actors (*Fitness Tracker*, *Club Member*, *Front Desk / Reception*, *Personal Trainer*, *Club Manager*) directly to all 10 workload operations (`Op 1` – `Op 10`) defined in Assignment 3 Step 1, including monthly peak-hours reporting (`Op 10`).
 - **Sequence Diagram (`docs/midterm/sequence.png`):** Traces **Operation 4 (Save a Workout)** from the member's mobile app through the Backend API to MongoDB. It makes the exact cost of the Computed pattern explicit: two database writes (`db.workouts.insertOne(...)` followed by `db.members.updateOne(...)` with `$inc` / `$set` inside a session/transaction). Because Operation 4 runs ~860 times/day, this two-write cost is low and keeps Operation 2 (Entrance Check) at a single sub-100 ms read.
 
 ---
@@ -50,6 +51,6 @@ The final Collection Relationship Diagram is stored in `docs/midterm/crd_final.p
 
 ---
 
-## AI Usage (Part 1 — Askhat)
+## AI Usage (Part 1 — Askhat Bekeshev)
 
-I used an AI assistant to structure the project framing arguments around our Assignment 3 workload numbers, generate the initial draw.io XML and clean renderings for the Use Case and Sequence UML diagrams, and draft the slide layout. I verified every operation number (`Op 1`–`Op 9`), collection name, field name, and database call against our team's actual MongoDB schema and edited the final text and slides myself.
+I used an AI assistant to structure the project framing arguments around our Assignment 3 workload numbers, generate the initial draw.io XML and clean renderings for the Use Case and Sequence UML diagrams, and draft the slide deck. I verified every operation number (`Op 1`–`Op 10`), collection name, field name, and database call against our team's actual MongoDB schema and edited the final text and slides myself.

@@ -6,7 +6,7 @@
         <mxCell id="1" parent="0" />
 
         <!-- Title -->
-        <mxCell id="title" value="UML Use Case Diagram — Fitness Club &amp; Tracker (Mapped to Workload Ops 1–9)" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#1F4E79;" vertex="1" parent="1">
+        <mxCell id="title" value="UML Use Case Diagram — Fitness Club &amp; Tracker (Workload Ops 1–10)" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#1F4E79;" vertex="1" parent="1">
           <mxGeometry x="160" y="15" width="960" height="30" as="geometry" />
         </mxCell>
 
@@ -26,39 +26,45 @@
           <mxGeometry x="95" y="555" width="40" height="75" as="geometry" />
         </mxCell>
 
-        <!-- Actor Right -->
+        <!-- Actors Right -->
         <mxCell id="act_trainer" value="Personal Trainer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EBF3FA;strokeColor=#1F4E79;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="1125" y="340" width="40" height="75" as="geometry" />
+          <mxGeometry x="1125" y="210" width="40" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="act_manager" value="Club Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#EBF3FA;strokeColor=#1F4E79;strokeWidth=2;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="485" width="40" height="75" as="geometry" />
         </mxCell>
 
-        <!-- Use Cases (Ops 1-9) -->
+        <!-- Use Cases (Ops 1-10) -->
         <mxCell id="uc1" value="Op 1: Sync Daily Steps&#xa;from Tracker (~128k/day)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.8;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="350" y="115" width="250" height="58" as="geometry" />
+          <mxGeometry x="340" y="115" width="270" height="58" as="geometry" />
         </mxCell>
         <mxCell id="uc3" value="Op 3: View 30-Day&#xa;Activity History (~1k/day)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.8;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="350" y="205" width="250" height="58" as="geometry" />
+          <mxGeometry x="340" y="205" width="270" height="58" as="geometry" />
         </mxCell>
         <mxCell id="uc4" value="Op 4: Save Workout &amp;&#xa;Exercises (~860/day)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF8E6;strokeColor=#B7791F;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="350" y="295" width="250" height="58" as="geometry" />
+          <mxGeometry x="340" y="295" width="270" height="58" as="geometry" />
         </mxCell>
         <mxCell id="uc5" value="Op 5: View Last 10&#xa;Workouts (~500/day)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.8;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="350" y="385" width="250" height="58" as="geometry" />
+          <mxGeometry x="340" y="385" width="270" height="58" as="geometry" />
         </mxCell>
         <mxCell id="uc6" value="Op 6: Renew Membership&#xa;Plan (~70/day)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.8;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="350" y="490" width="250" height="58" as="geometry" />
+          <mxGeometry x="340" y="490" width="270" height="58" as="geometry" />
         </mxCell>
         <mxCell id="uc2" value="Op 2: Check Member Plan&#xa;at Entrance (&lt;100 ms)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF8E6;strokeColor=#B7791F;strokeWidth=2;fontSize=12;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="350" y="595" width="250" height="58" as="geometry" />
+          <mxGeometry x="340" y="595" width="270" height="58" as="geometry" />
         </mxCell>
 
         <mxCell id="uc7" value="Op 7: View Assigned&#xa;Clients (~100/day)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.8;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="690" y="245" width="250" height="58" as="geometry" />
+          <mxGeometry x="675" y="175" width="275" height="58" as="geometry" />
         </mxCell>
         <mxCell id="uc8" value="Op 8: View Latest Client&#xa;Workouts (~100/day)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.8;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="690" y="355" width="250" height="58" as="geometry" />
+          <mxGeometry x="675" y="295" width="275" height="58" as="geometry" />
         </mxCell>
         <mxCell id="uc9" value="Op 9: Popular Exercises&#xa;Monthly Report (1/day)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.8;fontSize=12;" vertex="1" parent="1">
-          <mxGeometry x="690" y="465" width="250" height="58" as="geometry" />
+          <mxGeometry x="675" y="445" width="275" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc10" value="Op 10: Peak Hours Report&#xa;(visits by type &amp; hour, 1/month)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;strokeWidth=1.8;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="675" y="565" width="275" height="58" as="geometry" />
         </mxCell>
 
         <!-- Associations -->
@@ -71,7 +77,8 @@
         <mxCell id="e2" style="endArrow=none;html=1;strokeColor=#2C3E50;strokeWidth=1.6;" edge="1" parent="1" source="act_desk" target="uc2"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="e7" style="endArrow=none;html=1;strokeColor=#2C3E50;strokeWidth=1.6;" edge="1" parent="1" source="act_trainer" target="uc7"><mxGeometry relative="1" as="geometry" /></mxCell>
         <mxCell id="e8" style="endArrow=none;html=1;strokeColor=#2C3E50;strokeWidth=1.6;" edge="1" parent="1" source="act_trainer" target="uc8"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="e9" style="endArrow=none;html=1;strokeColor=#2C3E50;strokeWidth=1.6;" edge="1" parent="1" source="act_trainer" target="uc9"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="endArrow=none;html=1;strokeColor=#2C3E50;strokeWidth=1.6;" edge="1" parent="1" source="act_manager" target="uc9"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" style="endArrow=none;html=1;strokeColor=#2C3E50;strokeWidth=1.6;" edge="1" parent="1" source="act_manager" target="uc10"><mxGeometry relative="1" as="geometry" /></mxCell>
       </root>
     </mxGraphModel>
   </diagram>
