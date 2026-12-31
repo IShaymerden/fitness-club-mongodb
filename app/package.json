@@ -1,0 +1,10 @@
+{
+  "name": "fitness-club-app",
+  "version": "1.0.0",
+  "description": "Small driver program for the fitness club database",
+  "private": true,
+  "main": "index.js",
+  "dependencies": {
+    "mongodb": "^7.10.1"
+  }
+}

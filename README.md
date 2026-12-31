@@ -1,42 +1,119 @@
-# Fitness Club | MongoDB
+# Fitness club and tracker | MongoDB
 
-Advanced Databases (NoSQL) · Topic 9 · Team midterm project
+Advanced Databases (NoSQL), topic 9, group SE-2524.
+Team: Ramazan Sagyngali, Askhat Bekeshev, Iskander Shaimerdinov.
 
-[Schema and data report](docs/midterm/part2_schema_and_data.md) · [Unified schema](schema/create_collections.js)
+A database for one fitness club: members, plans, trainers, workouts and daily activity from a tracker.
 
-## Load and verify the fitness club dataset
+## What you need
 
-Run from the repository root with Node.js, MongoDB 8.0, mongosh and MongoDB Database Tools on PATH. Start with an empty `fitness_club` database. For another run, choose a fresh database name in every URI. The setup script stops if any target collection exists.
+| Tool | Version |
+| --- | --- |
+| MongoDB Community Server | 8.0 or newer (tested on 8.0.40 and 9.0.9) |
+| mongosh | 2.x |
+| mongoimport (MongoDB Database Tools) | 100.x |
+| Node.js | 20.19 or newer (tested on 22) |
+
+MongoDB must be running on `127.0.0.1:27017`. Run all commands from the main folder of the project.
+
+## Rebuild the database
+
+**1. Delete the old database** (step 2 stops if the collections already exist)
+
+```sh
+mongosh "mongodb://127.0.0.1:27017/fitness_club" --quiet --eval "db.dropDatabase()"
+```
+
+**2. Create the collections with validators**
+
+```sh
+mongosh "mongodb://127.0.0.1:27017/fitness_club" --quiet --file schema/create_collections.js
+```
+
+**3. Generate the data** (the files are the same after every run)
 
 ```sh
 node data/generate_data.js
-mongosh "mongodb://127.0.0.1:27017/fitness_club" --file schema/create_collections.js
+```
+
+**4. Load plans, trainers and members with mongoimport**
+
+```sh
 mongoimport --uri "mongodb://127.0.0.1:27017/fitness_club" --collection plans --file data/plans.json --jsonArray --stopOnError
 mongoimport --uri "mongodb://127.0.0.1:27017/fitness_club" --collection trainers --file data/trainers.json --jsonArray --stopOnError
 mongoimport --uri "mongodb://127.0.0.1:27017/fitness_club" --collection members --file data/members.json --jsonArray --stopOnError
-mongosh "mongodb://127.0.0.1:27017/fitness_club" --file data/load_data.js
-mongosh "mongodb://127.0.0.1:27017/fitness_club" --file schema/test_rejected_insert.js
-mongosh "mongodb://127.0.0.1:27017/fitness_club" --file data/check_references.js
 ```
 
-## Run the activity tests
+Each command must end with `0 document(s) failed to import`.
 
-Use MongoDB Community Server 8.0 and mongosh 2.14.3. Start a local MongoDB instance and run this command from the repository root.
+**5. Load workouts and daily activity with insertMany**
 
 ```sh
-mongosh "mongodb://127.0.0.1:27017/participant3_test" --quiet --file tests/check.js
+mongosh "mongodb://127.0.0.1:27017/fitness_club" --quiet --file data/load_data.js
 ```
 
-The script requires an empty participant3_test database and leaves its fixtures there. It checks the daily upsert, totals, membership projection, date boundaries, duplicate records and invalid values. Expected rejection codes are 11000 and 121. For another run, choose a fresh test database name in both the command and the guard in tests/check.js.
+**6. Check the data and the references**
 
-## Project files
+```sh
+mongosh "mongodb://127.0.0.1:27017/fitness_club" --quiet --file data/check_references.js
+```
 
-- Diagrams: [ERD](docs/a3/erd.png) and [CRD](docs/a3/crd.png)
-- [Sample documents](data/samples) for all five collections
-- Original schema drafts: [members](schema/members.js), [plans](schema/plans.js), [daily activity](schema/daily_activity.js)
-- [Workload queries](queries/midterm) for operations 1–3
-- Report parts: [Part 1](docs/midterm/Workload.docx), [Part 2](docs/a3/A3_Part2_Diagrams_Workouts_Trainers.docx), [Part 3](docs/midterm/Activity.pdf)
+Expected: 5 plans, 25 trainers, 120 members, 400 workouts, 600 daily_activity, 0 orphans, 0 mismatches and `All checks passed.` Run this check before the queries, because the queries change the data.
 
-## Team
+**7. See a rejected insert**
 
-Ramazan Sagyngali, Askhat Bekeshev, Iskander Shaimerdinov. Group SE-2524.
+```sh
+mongosh "mongodb://127.0.0.1:27017/fitness_club" --quiet --file schema/test_rejected_insert.js
+```
+
+MongoDB answers with code 121.
+
+## Run the queries
+
+One query:
+
+```sh
+mongosh "mongodb://127.0.0.1:27017/fitness_club" --quiet --file queries/midterm/q02_entry.js
+```
+
+All ten queries in order:
+
+```sh
+mongosh "mongodb://127.0.0.1:27017/fitness_club" --quiet --file queries/run_all.js
+```
+
+Q01, Q04 and Q06 change the data: every run adds steps, adds one workout and moves the plan dates. To get the first results again, rebuild the database.
+
+## Run the application
+
+Create the file `.env` in the main folder. On Windows (cmd):
+
+```bat
+copy .env.example .env
+```
+
+On macOS or Linux:
+
+```sh
+cp .env.example .env
+```
+
+Then:
+
+```sh
+cd app
+npm install
+node index.js
+```
+
+The program reads the membership and the last 5 workouts of member 1024, then adds 350 steps to the current day. Another member and another number of steps: `node index.js 1024 500`.
+
+## Folders
+
+- `schema/`: validators and the rejected insert
+- `data/`: generator, loader, check and JSON files
+- `queries/midterm/`: ten queries, each with its question and operation number
+- `app/`: Node.js program, one read and one write
+- `tests/`: first tests of operations 1–3 in a separate database
+- `docs/a3/`: ERD and CRD from Assignment 3
+- `docs/midterm/`: report, slides, final CRD and UML diagrams
