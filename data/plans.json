@@ -1,0 +1,7 @@
+[
+{"_id":1,"name":"Basic","priceKzt":{"$numberDecimal":"15000.00"},"durationDays":30,"features":["Gym access"]},
+{"_id":2,"name":"Standard","priceKzt":{"$numberDecimal":"39000.00"},"durationDays":90,"features":["Gym access","Group classes"]},
+{"_id":3,"name":"Premium","priceKzt":{"$numberDecimal":"85000.00"},"durationDays":180,"features":["Gym access","Group classes","Pool","Sauna"]},
+{"_id":4,"name":"Student","priceKzt":{"$numberDecimal":"9500.00"},"durationDays":30,"features":["Gym access","Off-peak classes"]},
+{"_id":5,"name":"Family","priceKzt":{"$numberDecimal":"260000.00"},"durationDays":365,"features":["Gym access","Pool","Family classes"]}
+]
